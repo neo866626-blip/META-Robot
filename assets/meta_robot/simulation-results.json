@@ -1,33 +1,32 @@
 {
   "source": {
-    "filename": "ICLR_2027_Meta_Robot-8.pdf",
-    "sha256": "f7de6c1dd8af49a494bd940e1f2c6adab26f2a77c14da5b05a79e2767fff3f85",
+    "sha256": "ae07342f9bd1bc5dacfad52d0afc116887eacecaef31dccd835b0436833a9b75",
     "title": "META-Robot: Self Cognition and Capability Scaling in Agentic Robots",
     "status": "author-supplied manuscript",
     "main_table": {
       "table": 1,
-      "page": 7
+      "page": 8
     },
     "predicate_ablation": {
       "table": 2,
       "page": 9
     },
     "proprioception_ablation": {
-      "section": "4.5.2",
+      "section": "5.2",
       "page": 9,
       "figure": 11
     }
   },
   "metric": "success rate (%)",
   "evaluation_seeds": 50,
-  "scope_note": "The full-system Spatial–Pos result covers eight available tasks; comparisons across methods and ablations should be interpreted with this coverage difference in mind.",
+  "scope_note": "LIBERO-Pro Tables 1–2 use test seeds 1–50 after development on seeds 51–65. GPT-6 Astra Spatial–Pos had 1,828 successes in 2,000 trials across four runs. Supplementary tables specify their own units and protocols.",
   "execution_note": "Reported manuscript results; no benchmark was rerun for this homepage update.",
   "columns": [
     "Object–Pos",
     "Object–Task",
     "Goal–Pos",
     "Goal–Task",
-    "Spatial–Pos*",
+    "Spatial–Pos",
     "Spatial–Task"
   ],
   "main_results": [
@@ -115,7 +114,7 @@
         99,
         85.8,
         69.8,
-        89.25,
+        91.4,
         95.8
       ]
     }
@@ -147,8 +146,8 @@
       "without_predicates": 76
     },
     {
-      "split": "Spatial–Pos*",
-      "full": 89.25,
+      "split": "Spatial–Pos",
+      "full": 91.4,
       "without_predicates": 72
     }
   ],
@@ -156,5 +155,697 @@
     "task": "Rigid thin-object grasping (separate simulation task)",
     "with_proprioception": 78,
     "without_proprioception": 50
+  },
+  "supplementary_tables": {
+    "Table 8": {
+      "title": "RoboCasa365 · target50",
+      "note": "Success rates (%) over four runs. Each method used seed 0 on each target task for development, excluded from testing. Seeds 1–5 yield 360, 320 and 320 episodes respectively across 18, 16 and 16 tasks. Composite-Unseen denotes a benchmark split. Target access precludes a zero-shot interpretation.",
+      "columns": [
+        "Method",
+        "Atomic-Seen",
+        "Composite-Seen",
+        "Composite-Unseen"
+      ],
+      "rows": [
+        [
+          "META-Robot / GPT-6 Astra",
+          94.44,
+          86.25,
+          85
+        ],
+        [
+          "Harness VLA – Codex / GPT-6 Astra",
+          87.78,
+          43.75,
+          42.5
+        ],
+        [
+          "Harness VLA – Claude Opus 4.7",
+          80,
+          47.5,
+          15
+        ]
+      ]
+    },
+    "Table 4": {
+      "title": "Matched backbone",
+      "note": "LIBERO-Pro success (%) with GPT-6 Astra. Against this ASPIRE control, META-Robot gains 14.6 points on Spatial–Task and 11.8 on Spatial–Pos, and trails by 0.2 on Object–Pos. The ASPIRE row in Table 1 is a separate comparison.",
+      "columns": [
+        "System",
+        "Object–Task",
+        "Object–Pos",
+        "Goal–Task",
+        "Goal–Pos",
+        "Spatial–Task",
+        "Spatial–Pos"
+      ],
+      "rows": [
+        [
+          "ASPIRE",
+          98.2,
+          99.8,
+          67.2,
+          85,
+          81.2,
+          79.6
+        ],
+        [
+          "META-Robot",
+          99,
+          99.6,
+          69.8,
+          85.8,
+          95.8,
+          91.4
+        ]
+      ]
+    },
+    "Table 3": {
+      "title": "Base models",
+      "note": "LIBERO-Pro success (%) before adding the full system.",
+      "columns": [
+        "Model",
+        "Object–Task",
+        "Object–Pos",
+        "Goal–Task",
+        "Goal–Pos",
+        "Spatial–Task",
+        "Spatial–Pos"
+      ],
+      "rows": [
+        [
+          "Gemini 3.1 Pro Preview",
+          22,
+          20.4,
+          18,
+          26,
+          10,
+          9
+        ],
+        [
+          "Claude Opus 4.6",
+          20,
+          9,
+          16,
+          38,
+          2,
+          15
+        ],
+        [
+          "DeepSeek V4-Flash",
+          16,
+          5,
+          0,
+          12.8,
+          0,
+          10
+        ],
+        [
+          "GPT-6 Astra",
+          88.6,
+          61,
+          42,
+          76.6,
+          43.8,
+          27.6
+        ]
+      ]
+    },
+    "Table 5": {
+      "title": "Predicate memory",
+      "note": "Claude Opus 4.6 success (%). All variants retain stepwise checks and failure handling.",
+      "columns": [
+        "Variant",
+        "Object–Task",
+        "Object–Pos",
+        "Goal–Task",
+        "Goal–Pos",
+        "Spatial–Task",
+        "Spatial–Pos"
+      ],
+      "rows": [
+        [
+          "Full",
+          96.4,
+          98.2,
+          65.6,
+          84.6,
+          78.8,
+          76.8
+        ],
+        [
+          "No persistent predicate library",
+          90.2,
+          91.2,
+          45,
+          72.8,
+          63.2,
+          59.6
+        ],
+        [
+          "No explicit skill–predicate links",
+          94,
+          95.4,
+          59.8,
+          79,
+          70.2,
+          68.2
+        ]
+      ]
+    },
+    "Table 6": {
+      "title": "Galaxea R1 Lite",
+      "note": "Successful trials out of eight per task with GPT-6 Astra. Summing the rows gives 21/56 for ASPIRE and 44/56 for META-Robot.",
+      "columns": [
+        "Task",
+        "ASPIRE",
+        "META-Robot"
+      ],
+      "rows": [
+        [
+          "Tennis ball pick-and-place",
+          8,
+          8
+        ],
+        [
+          "Put-General",
+          5,
+          7
+        ],
+        [
+          "Towel folding",
+          0,
+          5
+        ],
+        [
+          "Breakfast preparation",
+          0,
+          5
+        ],
+        [
+          "Instruction-guided cup stacking",
+          7,
+          8
+        ],
+        [
+          "Plug insertion",
+          1,
+          3
+        ],
+        [
+          "Weight comparison",
+          0,
+          8
+        ]
+      ]
+    },
+    "Table 7": {
+      "title": "Real-robot transfer",
+      "note": "Successes out of eight on fixed-target cup stacking using only knowledge from tennis ball pick-and-place. No target adaptation. Columns show source knowledge retained.",
+      "columns": [
+        "System",
+        "0%",
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ],
+      "rows": [
+        [
+          "META-Robot",
+          0,
+          0,
+          3,
+          6,
+          6
+        ],
+        [
+          "ASPIRE / GPT-6 Astra",
+          0,
+          0,
+          1,
+          3,
+          4
+        ]
+      ]
+    },
+    "Table 13": {
+      "title": "Real-robot proprioception",
+      "note": "Successes out of eight. The two tasks test missed grasps and excessive grip force respectively.",
+      "columns": [
+        "Task",
+        "With feedback",
+        "Without feedback"
+      ],
+      "rows": [
+        [
+          "Towel folding",
+          5,
+          0
+        ],
+        [
+          "Breakfast preparation",
+          5,
+          0
+        ]
+      ]
+    },
+    "Table 17": {
+      "title": "Original LIBERO → LIBERO-Pro",
+      "note": "No target access. Mean success across six settings is 47.60% for META-Robot and 12.83% for π₀.₅.",
+      "columns": [
+        "System (%)",
+        "Object–Task",
+        "Object–Pos",
+        "Goal–Task",
+        "Goal–Pos",
+        "Spatial–Task",
+        "Spatial–Pos"
+      ],
+      "rows": [
+        [
+          "META-Robot",
+          50.4,
+          58.2,
+          34.8,
+          52.8,
+          42.6,
+          46.8
+        ],
+        [
+          "π₀.₅",
+          1,
+          17,
+          0,
+          38,
+          1,
+          20
+        ]
+      ]
+    },
+    "Figure 5": {
+      "title": "LIBERO-Pro Long transfer",
+      "note": "Random source subsets fixed per ratio. Ten held-out tasks, 50 seeds, four runs, no target updates. More retained knowledge did not consistently improve transfer.",
+      "columns": [
+        "Success (%)",
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ],
+      "rows": [
+        [
+          "Task",
+          0,
+          31.8,
+          40.2,
+          37
+        ],
+        [
+          "Swap",
+          0,
+          21.2,
+          8,
+          8.2
+        ]
+      ]
+    },
+    "Table 12": {
+      "title": "Chronological retention",
+      "note": "Claude Opus 4.6 success (%) with the earliest fraction of accumulated knowledge retained.",
+      "columns": [
+        "Retained",
+        "Object–Task",
+        "Object–Pos",
+        "Goal–Task",
+        "Goal–Pos",
+        "Spatial–Task",
+        "Spatial–Pos"
+      ],
+      "rows": [
+        [
+          "25%",
+          30.8,
+          28.6,
+          22.4,
+          40,
+          27.2,
+          26
+        ],
+        [
+          "50%",
+          45.6,
+          40.2,
+          33.8,
+          46.2,
+          41.8,
+          39.2
+        ],
+        [
+          "75%",
+          85.6,
+          88.2,
+          52.3,
+          71.6,
+          67.2,
+          65
+        ],
+        [
+          "100%",
+          96.4,
+          98.2,
+          65.6,
+          84.6,
+          78.8,
+          76.8
+        ]
+      ]
+    },
+    "Table 9": {
+      "title": "Reusable library",
+      "note": "Claude Opus 4.6 accumulated 34 reusable skills and 224 predicates.",
+      "columns": [
+        "Category",
+        "Skills",
+        "Predicates"
+      ],
+      "rows": [
+        [
+          "Localization",
+          11,
+          50
+        ],
+        [
+          "Grasp and acquisition transaction",
+          6,
+          54
+        ],
+        [
+          "Proprioception and dynamic-action predicate",
+          5,
+          46
+        ],
+        [
+          "Transport with recovery",
+          5,
+          29
+        ],
+        [
+          "Manipulation and release ready",
+          4,
+          27
+        ],
+        [
+          "Long-horizon closure",
+          3,
+          18
+        ]
+      ]
+    },
+    "Tables 10–11": {
+      "title": "Task-specific knowledge and reuse",
+      "note": "Claude Opus 4.6. The 82 task-specific skills and 435 task-specific predicates supplement the shared library. Reuse divides reused predicates by all available predicates for that setting.",
+      "columns": [
+        "Setting",
+        "Specific skills",
+        "Specific predicates",
+        "Reused",
+        "Available",
+        "Reuse (%)",
+        "Admission errors"
+      ],
+      "rows": [
+        [
+          "Object–Task",
+          13,
+          71,
+          203,
+          295,
+          68.81,
+          5
+        ],
+        [
+          "Object–Pos",
+          13,
+          67,
+          192,
+          291,
+          65.98,
+          8
+        ],
+        [
+          "Goal–Task",
+          11,
+          68,
+          130,
+          292,
+          44.52,
+          30
+        ],
+        [
+          "Goal–Pos",
+          9,
+          42,
+          126,
+          266,
+          47.37,
+          31
+        ],
+        [
+          "Spatial–Task",
+          18,
+          96,
+          218,
+          320,
+          68.13,
+          12
+        ],
+        [
+          "Spatial–Pos",
+          18,
+          91,
+          210,
+          315,
+          66.67,
+          16
+        ]
+      ]
+    },
+    "Table 14": {
+      "title": "Time and step budgets",
+      "note": "Claude Opus 4.6. Times are in minutes.",
+      "columns": [
+        "System and unit",
+        "Object–Task",
+        "Object–Pos",
+        "Goal–Task",
+        "Goal–Pos",
+        "Spatial–Task",
+        "Spatial–Pos"
+      ],
+      "rows": [
+        [
+          "META-Robot minutes",
+          "8–24",
+          "6–18",
+          "12–34",
+          "10–26",
+          "14–42",
+          "12–34"
+        ],
+        [
+          "META-Robot steps",
+          7700,
+          "5500–6300",
+          9400,
+          8300,
+          12400,
+          11300
+        ],
+        [
+          "ASPIRE minutes",
+          "10–30",
+          "10–26",
+          "14–38",
+          "12–34",
+          "16–50",
+          "14–38"
+        ],
+        [
+          "ASPIRE steps",
+          8200,
+          "5800–6500",
+          9400,
+          8800,
+          12800,
+          12000
+        ]
+      ]
+    },
+    "Table 15": {
+      "title": "Held-out variability",
+      "note": "Four runs of 500 episodes per setting. Mean, minimum and maximum are percentages. Sample SD is in percentage points. GPT-6 Astra Spatial–Pos rates were 91.40%, 90.20%, 92.00% and 92.00% (1,828/2,000).",
+      "columns": [
+        "Backbone and statistic",
+        "Object–Task",
+        "Object–Pos",
+        "Goal–Task",
+        "Goal–Pos",
+        "Spatial–Task",
+        "Spatial–Pos"
+      ],
+      "rows": [
+        [
+          "GPT-6 Astra mean",
+          99,
+          99.6,
+          69.8,
+          85.8,
+          95.8,
+          91.4
+        ],
+        [
+          "GPT-6 Astra min",
+          98,
+          99.4,
+          67.4,
+          83,
+          95,
+          90.2
+        ],
+        [
+          "GPT-6 Astra max",
+          100,
+          100,
+          74,
+          89.2,
+          98,
+          92
+        ],
+        [
+          "GPT-6 Astra SD",
+          0.82,
+          0.28,
+          2.89,
+          2.56,
+          1.47,
+          0.85
+        ],
+        [
+          "Claude Opus 4.6 mean",
+          96.4,
+          98.2,
+          65.6,
+          84.6,
+          78.8,
+          76.8
+        ],
+        [
+          "Claude Opus 4.6 min",
+          95,
+          97,
+          63.4,
+          82,
+          77.2,
+          76
+        ],
+        [
+          "Claude Opus 4.6 max",
+          98,
+          99,
+          68,
+          86.8,
+          80.8,
+          78
+        ],
+        [
+          "Claude Opus 4.6 SD",
+          1.23,
+          0.91,
+          1.97,
+          1.98,
+          1.57,
+          0.91
+        ],
+        [
+          "DeepSeek V4-Flash mean",
+          88.6,
+          98,
+          64.6,
+          72.2,
+          88.4,
+          83
+        ],
+        [
+          "DeepSeek V4-Flash min",
+          87.6,
+          97.4,
+          62.6,
+          70,
+          87.6,
+          82.4
+        ],
+        [
+          "DeepSeek V4-Flash max",
+          89.6,
+          98.6,
+          66.8,
+          75.8,
+          90,
+          84
+        ],
+        [
+          "DeepSeek V4-Flash SD",
+          0.95,
+          0.52,
+          1.72,
+          2.54,
+          1.08,
+          0.71
+        ]
+      ]
+    },
+    "Table 16": {
+      "title": "Development only",
+      "note": "Success (%) during development on seeds 51–65. These observations informed the frozen programs and libraries and are excluded from held-out scores.",
+      "columns": [
+        "Backbone",
+        "Object–Task",
+        "Object–Pos",
+        "Goal–Task",
+        "Goal–Pos",
+        "Spatial–Task",
+        "Spatial–Pos"
+      ],
+      "rows": [
+        [
+          "Claude Opus 4.6",
+          100,
+          100,
+          95,
+          98,
+          100,
+          99
+        ],
+        [
+          "GPT-6 Astra",
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        [
+          "DeepSeek V4-Flash",
+          100,
+          100,
+          94,
+          96,
+          100,
+          100
+        ]
+      ]
+    }
   }
 }

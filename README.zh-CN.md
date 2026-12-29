@@ -24,7 +24,7 @@ META-Robot 将可复用技能与动作级评估条件相互关联。技能描述
 
 **LIBERO-Pro 任务成功率（%，越高越好）。** 下表转录自 META-Robot 论文表 1，使用 50 个评估种子。
 
-| 方法 | Object–Pos | Object–Task | Goal–Pos | Goal–Task | Spatial–Pos* | Spatial–Task |
+| 方法 | Object–Pos | Object–Task | Goal–Pos | Goal–Task | Spatial–Pos | Spatial–Task |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | OpenVLA | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | π₀ | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
@@ -33,9 +33,9 @@ META-Robot 将可复用技能与动作级评估条件相互关联。技能描述
 | ASPIRE | 98.00 | 95.00 | 81.00 | 45.00 | 51.00 | 60.00 |
 | Playful / RATS | 61.00 | 63.00 | 43.00 | 36.00 | 29.00 | 31.00 |
 | META-Robot (DeepSeek-V4-Flash) | 98.00 | 88.60 | 72.20 | 64.60 | 83.00 | 88.40 |
-| **META-Robot (GPT-6 Astra)** | **99.60** | **99.00** | **85.80** | **69.80** | **89.25** | **95.80** |
+| **META-Robot (GPT-6 Astra)** | **99.60** | **99.00** | **85.80** | **69.80** | **91.40** | **95.80** |
 
-Pos 表示位置扰动，Task 表示任务扰动。**\* Spatial–Pos：**完整系统结果仅覆盖 8 项任务，比较不同方法时需考虑这一覆盖范围差异。
+Pos 表示位置扰动，Task 表示任务扰动。META-Robot 用种子 51–65 开发，冻结程序和知识库后用种子 1–50 测试。GPT-6 Astra 在 Spatial–Pos 上四轮共成功 1,828/2,000 次。
 
 <details>
 <summary><b>谓词与本体感知分别带来了什么？</b></summary>
@@ -49,20 +49,30 @@ Pos 表示位置扰动，Task 表示任务扰动。**\* Spatial–Pos：**完整
 | Goal–Task | **69.80** | 56.00 |
 | Goal–Pos | **85.80** | 69.00 |
 | Spatial–Task | **95.80** | 76.00 |
-| Spatial–Pos* | **89.25** | 72.00 |
+| Spatial–Pos | **91.40** | 72.00 |
 
-**本体感知证据——独立的刚性薄物体抓取仿真（§4.5.2、图 11）。**
+**本体感知证据——独立的刚性薄物体抓取仿真（§5.2、图 11）。**
 
 | 反馈条件 | 成功率（%） |
 | :--- | ---: |
 | 无本体感知 | 50.00 |
 | 有本体感知 | **78.00** |
 
-本体感知实验独立于上方六个 LIBERO-Pro 设置；Spatial–Pos 的覆盖范围说明同样适用于谓词消融。
-
 </details>
 
-来源：作者提供的 META-Robot 论文，表 1（第 7 页）、表 2 与 §4.5.2（第 9 页）。[数据与来源记录](assets/meta_robot/simulation-results.json)。以上为论文报告结果，本次主页更新未重新运行这些基准实验。
+**RoboCasa365 · target50 成功率（%，表 8）**
+
+| 方法 | Atomic-Seen | Composite-Seen | Composite-Unseen |
+| :--- | ---: | ---: | ---: |
+| META-Robot / GPT-6 Astra | 94.44 | 86.25 | 85.00 |
+| Harness VLA – Codex / GPT-6 Astra | 87.78 | 43.75 | 42.50 |
+| Harness VLA – Claude Opus 4.7 | 80.00 | 47.50 | 15.00 |
+
+50 个任务各用 seed 0 开发并积累记忆，另用 seeds 1–5 测试四轮，每种方法共 1,000 次。Composite-Unseen 是任务分组名称，评测包含目标任务开发，不能解读为零样本迁移。
+
+**迁移与真机。** 不接触目标任务时，从原始 LIBERO 迁移到 LIBERO-Pro 的六项平均成功率为 47.60%（π₀.₅ 为 12.83%）。在 Galaxea R1 Lite 的七项任务上，按表 6 汇总，META-Robot 成功 44/56 次，ASPIRE 成功 21/56 次。两者均使用 GPT-6 Astra。
+
+[补充实验与各轮统计](docs/experimental-results.md) · [结果数据](assets/meta_robot/simulation-results.json)。以上为论文报告结果，本次更新未重新运行实验，也不代表官方榜单排名。
 
 ## 真机演示
 
