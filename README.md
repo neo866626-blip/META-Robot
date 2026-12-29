@@ -28,57 +28,18 @@ The framework brings together three components:
 
 ## Simulation Results
 
-**LIBERO-Pro success rate (%) ↑.** Results reported in the META-Robot manuscript, Table 1, over 50 evaluation seeds.
+**LIBERO-Pro success rates (%, Table 1)**
 
-| Method | Object–Pos | Object–Task | Goal–Pos | Goal–Task | Spatial–Pos | Spatial–Task |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| OpenVLA | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| π₀ | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
-| π₀.₅ | 17.00 | 1.00 | 38.00 | 0.00 | 20.00 | 1.00 |
-| CaP-Agent0 | 22.00 | 18.00 | 26.00 | 17.00 | 12.00 | 14.00 |
-| ASPIRE | 98.00 | 95.00 | 81.00 | 45.00 | 51.00 | 60.00 |
-| Playful / RATS | 61.00 | 63.00 | 43.00 | 36.00 | 29.00 | 31.00 |
-| META-Robot (DeepSeek-V4-Flash) | 98.00 | 88.60 | 72.20 | 64.60 | 83.00 | 88.40 |
-| **META-Robot (GPT-6 Astra)** | **99.60** | **99.00** | **85.80** | **69.80** | **91.40** | **95.80** |
+| Category | Split | OpenVLA | π₀ | π₀.₅ | CaP-X | ASPIRE | RATs | META-Robot<br>(DeepSeek-V4-Flash) | META-Robot<br>(GPT-6 Astra) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Object** | Pos | 0.00 | 0.00 | 17.00 | 22.00 | 98.00 | 61.00 | 98.00 | 99.60 |
+|  | Task | 0.00 | 0.00 | 1.00 | 18.00 | 95.00 | 63.00 | 88.60 | 99.00 |
+| **Goal** | Pos | 0.00 | 0.00 | 38.00 | 26.00 | 81.00 | 43.00 | 72.20 | 85.80 |
+|  | Task | 0.00 | 0.00 | 0.00 | 17.00 | 45.00 | 36.00 | 64.60 | 69.80 |
+| **Spatial** | Pos | 0.00 | 0.00 | 20.00 | 12.00 | 51.00 | 29.00 | 83.00 | 91.40 |
+|  | Task | 0.00 | 0.00 | 1.00 | 14.00 | 60.00 | 31.00 | 88.40 | 95.80 |
 
-Pos denotes position perturbations and Task denotes task perturbations. META-Robot used seeds 51–65 for development and 1–50 for testing after freezing programs and libraries. GPT-6 Astra succeeded in 1,828 of 2,000 Spatial–Pos trials across four runs.
-
-<details>
-<summary><b>What do predicates and proprioception contribute?</b></summary>
-
-**Action-level predicates — manuscript Table 2.**
-
-| Split | Full META-Robot | Without predicates |
-| :--- | ---: | ---: |
-| Object–Task | **99.00** | 85.00 |
-| Object–Pos | **99.60** | 91.00 |
-| Goal–Task | **69.80** | 56.00 |
-| Goal–Pos | **85.80** | 69.00 |
-| Spatial–Task | **95.80** | 76.00 |
-| Spatial–Pos | **91.40** | 72.00 |
-
-**Proprioceptive evidence — a separate rigid thin-object grasping simulation (§5.2, Fig. 11).**
-
-| Feedback | Success rate (%) |
-| :--- | ---: |
-| Without proprioception | 50.00 |
-| With proprioception | **78.00** |
-
-</details>
-
-**RoboCasa365 · target50 success rates (%, Table 8)**
-
-| Method | Atomic-Seen | Composite-Seen | Composite-Unseen |
-| :--- | ---: | ---: | ---: |
-| META-Robot / GPT-6 Astra | 94.44 | 86.25 | 85.00 |
-| Harness VLA – Codex / GPT-6 Astra | 87.78 | 43.75 | 42.50 |
-| Harness VLA – Claude Opus 4.7 | 80.00 | 47.50 | 15.00 |
-
-Each of 50 tasks used seed 0 for development and memory construction. Four runs on seeds 1–5 gave 1,000 test episodes per method. Composite-Unseen is a split label. Target-task development rules out a zero-shot interpretation.
-
-**Transfer and hardware.** With no target access, transfer from original LIBERO to LIBERO-Pro averaged 47.60% across six settings versus 12.83% for π₀.₅. Across seven Galaxea R1 Lite tasks, META-Robot succeeded in 44/56 trials versus 21/56 for ASPIRE (sums from Table 6, both using GPT-6 Astra).
-
-[Supplementary experiments and run statistics](docs/experimental-results.md) · [Result data](assets/meta_robot/simulation-results.json). These are manuscript results. This update involved no benchmark reruns or official leaderboard submissions.
+Pos denotes position perturbations and Task denotes task perturbations. META-Robot used seeds 51–65 for development and 1–50 for testing after freezing programs and libraries.
 
 ## Real-Robot Demos
 

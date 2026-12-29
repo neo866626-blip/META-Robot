@@ -1,8 +1,28 @@
 # META-Robot experimental results
 
-[Main results and ablations](../README.md#simulation-results) · [Machine-readable tables](../assets/meta_robot/simulation-results.json)
+[Main results](../README.md#simulation-results) · [Machine-readable tables](../assets/meta_robot/simulation-results.json)
 
 These are manuscript results. No experiments were rerun for this update. LIBERO-Pro tables here list Task before Pos within each suite. The main README uses the reverse order. Unless stated otherwise, development used seeds 51–65 and testing used seeds 1–50 on frozen artifacts.
+
+## Predicate and proprioception ablations
+
+**Action-level predicates — manuscript Table 2.**
+
+| Split | Full META-Robot | Without predicates |
+| :--- | ---: | ---: |
+| Object–Task | **99.00** | 85.00 |
+| Object–Pos | **99.60** | 91.00 |
+| Goal–Task | **69.80** | 56.00 |
+| Goal–Pos | **85.80** | 69.00 |
+| Spatial–Task | **95.80** | 76.00 |
+| Spatial–Pos | **91.40** | 72.00 |
+
+**Proprioceptive evidence — a separate rigid thin-object grasping simulation (§5.2, Fig. 11).**
+
+| Feedback | Success rate (%) |
+| :--- | ---: |
+| Without proprioception | 50.00 |
+| With proprioception | **78.00** |
 
 ## RoboCasa365 · target50 · Table 8
 
